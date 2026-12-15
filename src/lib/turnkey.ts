@@ -29,7 +29,6 @@ export type WhoAmI = {
   username: string
 }
 
-/** Validates that the kit's key is accepted by Turnkey for its sub-org. */
 export async function validateKit(kit: RecoveryKit): Promise<WhoAmI> {
   if (IS_MOCK) {
     await mockDelay()
@@ -53,7 +52,6 @@ export async function validateKit(kit: RecoveryKit): Promise<WhoAmI> {
 export type KitCoverage = {
   /** Distinct approvals the root quorum requires to approve an export. */
   threshold: number
-  /** All quorum member user IDs. */
   quorumUserIds: string[]
   /**
    * The quorum members THIS kit can actually vote as — i.e. members whose live
@@ -63,25 +61,17 @@ export type KitCoverage = {
    * key contributes nothing).
    */
   coveredUserIds: string[]
-  /** True when this one kit alone covers enough distinct quorum members (a sole owner). */
   soleSufficient: boolean
 }
 
 type QuorumMap = {
   threshold: number
   quorumUserIds: string[]
-  /** Quorum member user IDs (a Set view of quorumUserIds). */
   quorum: Set<string>
   /** Lower-cased credential public key → the user that currently owns it. */
   pubKeyToUser: Map<string, string>
 }
 
-/**
- * Reads the sub-org's root quorum (threshold + members) and a map from every live
- * credential public key to its owning user. This is the single source of truth for "which
- * keys can actually vote": a key only counts if it appears here as a current credential of
- * a quorum member.
- */
 async function loadQuorumMap(client: TurnkeyClient, organizationId: string): Promise<QuorumMap> {
   const cfg = await client.getOrganizationConfigs({ organizationId })
   const threshold = cfg.configs.quorum?.threshold ?? 1
@@ -99,18 +89,9 @@ async function loadQuorumMap(client: TurnkeyClient, organizationId: string): Pro
   return { threshold, quorumUserIds, quorum: new Set(quorumUserIds), pubKeyToUser }
 }
 
-/**
- * Resolves, against live Turnkey state, which root-quorum members this kit can vote as.
- *
- * A kit always carries the owner key; a single-owner break-glass kit also carries the
- * recovery-user key. Each key counts only if it is a current credential of a quorum
- * member — a stale recovery key that Turnkey no longer recognises contributes nothing, so
- * the kit falls short of the threshold and a second kit is required.
- */
 export async function checkKitCoverage(kit: RecoveryKit): Promise<KitCoverage> {
   if (IS_MOCK) {
     await mockDelay()
-    // Each kit covers exactly one distinct member; two are needed to meet the quorum.
     return {
       threshold: MOCK_THRESHOLD,
       quorumUserIds: ['mock-quorum-a', 'mock-quorum-b'],
@@ -172,7 +153,6 @@ export type WalletAccount = {
   curve: string
 }
 
-/** Lists every wallet account (address + network) in the sub-org. */
 export async function listWalletAccounts(kit: RecoveryKit): Promise<WalletAccount[]> {
   if (IS_MOCK) {
     await mockDelay()
@@ -235,7 +215,6 @@ export async function listWalletAccounts(kit: RecoveryKit): Promise<WalletAccoun
   return accounts
 }
 
-/** Maps a Turnkey address format to a friendly network label for display. */
 export function networkLabel(addressFormat: string): string {
   if (addressFormat.includes('ETHEREUM')) return 'EVM'
   if (addressFormat.includes('SOLANA')) return 'Solana'
@@ -266,14 +245,6 @@ export function classifyWalletGroup(walletName: string): WalletGroup {
   return 'user'
 }
 
-/**
- * Exports the live private key for a wallet account, decrypted locally.
- *
- * Export is a root-quorum activity. We first resolve which keys can actually vote (one
- * working key per distinct quorum member — stale keys are dropped), then propose the
- * export with the first and approve with the rest until the threshold is met. A sole owner
- * resolves to [owner key, recovery-user key]; a multi-owner export to two owners' keys.
- */
 export async function exportWalletAccountPrivateKey(
   kits: RecoveryKit[],
   walletAccount: WalletAccount,
@@ -282,7 +253,6 @@ export async function exportWalletAccountPrivateKey(
 
   if (IS_MOCK) {
     await mockDelay(900)
-    // A deterministic fake key — Solana accounts get a base58-ish string, others hex.
     if (walletAccount.addressFormat.includes('SOLANA')) {
       return '4d5d6e2f8a3b1c9047e6f2a1b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9'
     }
@@ -291,7 +261,6 @@ export async function exportWalletAccountPrivateKey(
 
   const organizationId = kits[0].turnkey_suborg_id
 
-  // Only keys Turnkey still recognises as quorum-member credentials, one per member.
   const approverKeys = await resolveApproverKeys(kits, organizationId)
   if (approverKeys.length === 0) {
     throw new Error('None of the recovery kits carry a key Turnkey recognises for this entity.')
@@ -301,7 +270,6 @@ export async function exportWalletAccountPrivateKey(
   // and we decrypt it locally with the matching private key.
   const target = generateP256KeyPair()
 
-  // Propose with the first working key.
   const submitter = clientForKey(approverKeys[0].pub, approverKeys[0].priv)
   let activity = (
     await submitter.exportWalletAccount({
@@ -315,7 +283,6 @@ export async function exportWalletAccountPrivateKey(
     })
   ).activity
 
-  // Approve with the remaining working keys until the activity completes.
   let approverIndex = 1
   while (activity.status === 'ACTIVITY_STATUS_CONSENSUS_NEEDED' && approverIndex < approverKeys.length) {
     const key = approverKeys[approverIndex]
