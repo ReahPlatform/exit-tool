@@ -3,7 +3,6 @@
    Source: ReahPlatform/reah-web @ design/theme/src/tokens.css
    ============================================================ */
 :root {
-  /* ---- Brand / theme colors (exact from repo) ---- */
   --color-theme-yellow:        #FDC35A;
   --color-theme-blue1:         #142B3E;
   --color-theme-blue2:         #568AB7;
@@ -15,14 +14,12 @@
   --color-brand-off-white:     #FAFAFA;
   --color-brand-calm-blue:     #568AB7;
 
-  /* ---- Backgrounds ---- */
   --color-background-white: #FFFFFF;
   --color-background-grey1: rgb(86 138 183 / 10%);
   --color-background-grey2: #F9F9FB;
   --color-background-grey3: #F1F2F3;
   --color-background-grey4: #FAFAFA;
 
-  /* ---- Surfaces ---- */
   --color-surface:           #FCFCFD;
   --color-surface-muted:     #F0F0F3;
   --color-border-subtle:     #E0E1E6;
@@ -30,7 +27,6 @@
   --color-divider-light:     #F1F2F3;
   --color-border-light1:     rgb(0 0 0 / 10%);
 
-  /* ---- Ink (info) ---- */
   --color-info:          #000000;
   --color-info-n10:      #000000;
   --color-info-n9:       rgb(0 0 0 / 90%);
@@ -44,7 +40,6 @@
   --color-info-lighten1: rgb(0 0 0 / 80%);
   --color-info-lighten3: rgb(0 0 0 / 40%);
 
-  /* ---- Status ---- */
   --color-success:  #0FBF49;
   --color-success2: #3CAE8C;
   --color-success3: #EBF8F0;
@@ -63,11 +58,9 @@
   --color-stepper-done-label:   #B3B8C2;
   --color-stepper-current-label:#111827;
 
-  /* ---- Type ---- */
   --font-sans: "SF Pro", "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans SC", "Helvetica Neue", system-ui, "Segoe UI", sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", "Courier New", monospace;
 
-  /* Font sizes (px, with line-heights) */
   --text-size-10: 10px;  --text-size-10-lh: 16px;
   --text-size-11: 11px;  --text-size-11-lh: 18px;
   --text-size-12: 12px;  --text-size-12-lh: 20px;
@@ -81,7 +74,6 @@
   --text-size-36: 36px;  --text-size-36-lh: 52px;
   --text-size-44: 44px;  --text-size-44-lh: 64px;
 
-  /* ---- Radii (rem-based, from repo) ---- */
   --radius-2:  0.125rem;
   --radius-4:  0.25rem;
   --radius-6:  0.375rem;
@@ -93,7 +85,6 @@
   --radius-20: 1.25rem;
   --radius-24: 1.5rem;
 
-  /* ---- Layout ---- */
   --sidebar-w: 212px;      /* w-53 = 13.25rem */
   --topbar-h:  78px;
 
@@ -162,7 +153,6 @@
   --shadow-card: 0 1px 2px rgba(20, 18, 12, 0.04);
 }
 
-/* ---- Base ---- */
 html, body {
   margin: 0; padding: 0;
   background: var(--color-surface);
@@ -175,20 +165,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 input { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
 
-/* ---- Cards ---- */
 .card {
   background: var(--color-background-white);
   border-radius: var(--radius-20);
   box-shadow: var(--shadow-card);
 }
 
-/* ---- Buttons (mirror Button.tsx) ----
-   primary  → yellow bg, black text
-   secondary → transparent bg, 1px border, black text
-   third    → dark navy bg, white text
-   sizes md (default): h=44, r=8, px-20, text-14
-            sm:        h=36, r=6, px-16, text-12
-*/
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   white-space: nowrap;
@@ -216,7 +198,6 @@ a { color: inherit; text-decoration: none; }
 .btn-amber  { background: var(--color-theme-yellow); color: var(--color-info-n10); padding: 0 20px; height: 36px; border-radius: 6px; font-size: 13px; font-weight: 500; display:inline-flex; align-items:center; justify-content: center; gap: 6px; white-space: nowrap; }
 .btn-amber:hover { background: color-mix(in srgb, var(--color-theme-yellow) 80%, #fff); }
 
-/* ---- Status / chips ---- */
 .pill-status-ok {
   background: var(--color-success3); color: var(--color-success);
   padding: 2px 10px; border-radius: 999px;
@@ -229,7 +210,6 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap; display: inline-block;
 }
 
-/* ---- Tiny label (group label in sidebar) ---- */
 .label-tiny {
   font-size: 12px; line-height: 20px; font-weight: 400;
   color: var(--color-info-n3);
@@ -237,12 +217,8 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0;
 }
 
-/* ---- Tabular numerals ---- */
 .tnum { font-variant-numeric: tabular-nums; }
 
-/* ============================================================
-   SIDEBAR — mirrors SidebarMenuButton / SidebarLink from repo
-   ============================================================ */
 .nav-item {
   display: flex; align-items: center; gap: 16px;
   height: 36px;
@@ -264,7 +240,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-info-lighten1);
 }
 
-/* Sub-rail = vertical line + indent (mirrors SidebarMenuSub) */
 .subnav-rail {
   position: relative;
   margin-left: 22px;
@@ -299,8 +274,5 @@ a { color: inherit; text-decoration: none; }
 }
 .subnav-item.is-active .sub-bal { color: var(--color-info-n7); }
 
-/* ============================================================
-   Table head / row
-   ============================================================ */
 .tbl-head { color: var(--color-info-n5); font-size: 12px; line-height: 20px; font-weight: 400; }
 .tbl-row  { color: var(--color-info-n10); font-size: 14px; line-height: 22px; }

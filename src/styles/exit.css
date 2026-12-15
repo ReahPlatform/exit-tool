@@ -1,6 +1,3 @@
-/* Exit-tool-specific additions (the recovery-kit paste fields) — styled to match the
-   mock's tokens so they sit naturally next to the ported .gh-* look. */
-
 .exit-kit-field {
   display: flex;
   flex-direction: column;
@@ -64,15 +61,11 @@
   color: var(--color-error, #ed4a4a);
 }
 
-/* A disabled button must clearly read as non-interactive: fade it, show a not-allowed
-   cursor, and suppress the colored hover shift so it never looks clickable. */
 .gh-btn:disabled,
 .gh-btn:disabled:hover {
   opacity: 0.4;
   cursor: not-allowed;
 }
-/* Primary (amber) disabled = Reah's grey treatment: grey3 fill, info-n3 text — not a
-   faded-yellow. */
 .gh-btn-amber:disabled,
 .gh-btn-amber:disabled:hover {
   opacity: 1;

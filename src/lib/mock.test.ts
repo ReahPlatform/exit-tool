@@ -19,8 +19,6 @@ describe('mockId', () => {
 
 describe('IS_MOCK', () => {
   it('is off by default in the test/node environment (no window, no VITE_MOCK)', () => {
-    // The whole point of the gate: nothing turns mock data on unless explicitly requested
-    // via dev. A plain import must never short-circuit the real Turnkey path.
     expect(IS_MOCK).toBe(false)
   })
 })
