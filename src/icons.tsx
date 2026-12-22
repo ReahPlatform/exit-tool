@@ -1,5 +1,3 @@
-// Minimal inline SVG icon set (replaces the mock's window.Icon.*). Stroke-based,
-// inherits currentColor, sized via the `size` prop.
 type IconProps = { size?: number }
 
 function svg(size: number, children: React.ReactNode) {

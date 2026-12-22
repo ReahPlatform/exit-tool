@@ -15,8 +15,6 @@ import {
   type WhoAmI,
 } from './lib/turnkey'
 
-// Display order + headers for the three wallet groups. Backend-created banking and
-// treasury wallets are detected by name (classifyWalletGroup); everything else is "user".
 const WALLET_GROUPS: { key: WalletGroup; label: string }[] = [
   { key: 'user', label: 'User wallets' },
   { key: 'banking', label: 'Banking' },
@@ -156,13 +154,11 @@ function Sidebar({ idx, onGo }: { idx: number; onGo: (s: StepId) => void }) {
   )
 }
 
-// ── Step 1: paste recovery kits, each verified against Turnkey's live quorum ──
 type KitSlot = {
   value: string
   status: 'empty' | 'checking' | 'valid' | 'invalid'
   whoami?: WhoAmI
   kit?: RecoveryKit
-  // Distinct quorum members this kit can actually vote as (live-verified).
   covered?: string[]
   error?: string
 }
@@ -171,7 +167,6 @@ const EMPTY_SLOT: KitSlot = { value: '', status: 'empty' }
 // votes), or two owners' kits for a two-of-N quorum.
 const MAX_KITS = 2
 
-// Distinct quorum members covered across every verified kit = the export votes in hand.
 function countVotes(slots: KitSlot[]): number {
   const members = new Set<string>()
   for (const s of slots) if (s.status === 'valid' && s.covered) s.covered.forEach((u) => members.add(u))
@@ -185,7 +180,6 @@ function StepKeys({ onChange, onNext }: { onChange: (k: RecoveryKit[]) => void; 
   const [threshold, setThreshold] = useState<number | null>(null)
   const [mode, setMode] = useState<'sole' | 'multi' | null>(null)
 
-  // Surface the de-duplicated set of valid kits to the parent for the later steps.
   useEffect(() => {
     const seen = new Set<string>()
     const kits: RecoveryKit[] = []
@@ -225,7 +219,6 @@ function StepKeys({ onChange, onNext }: { onChange: (k: RecoveryKit[]) => void; 
     const value = raw.trim()
     if (!value) {
       if (index === 0) {
-        // Clearing the first kit resets the whole determination.
         setThreshold(null)
         setMode(null)
         setSlots([{ ...EMPTY_SLOT }])
@@ -238,8 +231,6 @@ function StepKeys({ onChange, onNext }: { onChange: (k: RecoveryKit[]) => void; 
     try {
       const kit = decodeRecoveryKit(value)
       const whoami = await validateKit(kit)
-      // Ask Turnkey which quorum members this kit can really vote as — a stale recovery
-      // key contributes nothing, so a "sole owner" must be earned, not assumed.
       const cov = await checkKitCoverage(kit)
       if (index === 0) {
         setThreshold(cov.threshold)
@@ -344,7 +335,6 @@ function StepKeys({ onChange, onNext }: { onChange: (k: RecoveryKit[]) => void; 
   )
 }
 
-// ── Step 2: list wallet accounts from Turnkey (no balance) ────────────────────
 function StepWallet({
   kit,
   selected,
@@ -453,7 +443,6 @@ function StepWallet({
   )
 }
 
-// ── Step 3: run the real Turnkey export + local decrypt ───────────────────────
 function StepExport({
   kits,
   account,
@@ -525,7 +514,6 @@ function StepExport({
   )
 }
 
-// ── Step 4: reveal the real private key ───────────────────────────────────────
 function StepReveal({
   account,
   privateKey,
@@ -654,7 +642,6 @@ function downloadKey(account: WalletAccount, privateKey: string) {
   URL.revokeObjectURL(url)
 }
 
-/** Mask an address to its first 6 and last 4 characters: 0x71C7…976F. */
 function maskAddress(addr: string): string {
   if (addr.length <= 12) return addr
   return `${addr.slice(0, 6)}…${addr.slice(-4)}`

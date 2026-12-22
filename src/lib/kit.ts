@@ -14,7 +14,6 @@ const RECOVERY_KIT_COMPACT_BYTES = RECOVERY_KIT_COMPACT_PAYLOAD_BYTES + 4
 export type RecoveryKit = {
   version: number
   entity_id?: string
-  /** The entity's Turnkey sub-organization id. */
   turnkey_suborg_id: string
   user_id?: string
   /** Owner recovery key — P-256 compressed public key, hex (33 bytes). */
@@ -117,8 +116,6 @@ function decodeCompactRecoveryKit(payload: Uint8Array): RecoveryKit {
 export function decodeRecoveryKit(value: string): RecoveryKit {
   const trimmed = value.trim()
   if (IS_MOCK) {
-    // Any non-empty string becomes a deterministic fake kit (distinct input → distinct
-    // owner), so the flow can be exercised without a real Recovery Kit.
     const id = mockId(trimmed)
     return {
       version: 1,
@@ -150,7 +147,6 @@ export function decodeRecoveryKit(value: string): RecoveryKit {
   return kit
 }
 
-/** A short, human-readable fingerprint of the kit's public key for de-duping the UI. */
 export function kitFingerprint(kit: RecoveryKit): string {
   const pk = kit.public_key
   return `${pk.slice(0, 6)}…${pk.slice(-4)}`

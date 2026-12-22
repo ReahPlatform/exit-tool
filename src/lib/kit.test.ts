@@ -17,14 +17,12 @@ const VALID_KIT: RecoveryKit = {
   private_key: 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef0',
 }
 
-/** base64url-encode raw bytes and attach the kit prefix. */
 function rawEncode(text: string): string {
   const b64 = Buffer.from(text, 'utf8').toString('base64')
   const url = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
   return RECOVERY_KIT_STRING_PREFIX + url
 }
 
-/** Encode a kit object the same way the producer does: reah_rk_ + base64url(JSON). */
 function encodeKit(obj: unknown): string {
   return rawEncode(JSON.stringify(obj))
 }

@@ -1,7 +1,3 @@
-/* Exit Tool stylesheet — the gh-/rk- prefixed visual language for the standalone tool.
-   Ported from the Reah dashboard mock, trimmed to only the rules this tool renders.
-   Tokens live in tokens.css; tool-specific overrides in exit.css. */
-
 .pill {
   min-height: 22px;
   padding: 1px 8px;
@@ -157,8 +153,6 @@
   line-height: 20px;
   text-transform: none;
 }
-
-/* Sidebar Stepper — mirrors @reah/ui SidebarStepper (badge + label + connector). */
 
 .gh-side .rk-stepper {
   position: relative;
@@ -441,8 +435,6 @@
 .gh-wallet-row.is-selected .gh-wallet-check {
   color: var(--color-theme-yellow);
 }
-
-/* AlertTips — mirrors @reah/ui AlertTips (soft container + icon-led title + indented desc). */
 
 .gh-callout {
   display: flex;
